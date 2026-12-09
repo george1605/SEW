@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 400" width="640" height="320" role="img" xml:lang="es">
+  <title>Altimetría de la etapa</title>
+  <desc>Perfil de altitud de la etapa a lo largo de 164,6 km, con una cota máxima de 523 m en el punto 4.</desc>
+
+  <rect x="0" y="0" width="800" height="400" fill="#ffffff" stroke="#333333" stroke-width="1"/>
+
+  <g stroke="#cccccc" stroke-width="1">
+    <line x1="60" y1="350" x2="780" y2="350"/>
+    <line x1="60" y1="243.3" x2="780" y2="243.3"/>
+    <line x1="60" y1="136.7" x2="780" y2="136.7"/>
+    <line x1="60" y1="30" x2="780" y2="30"/>
+  </g>
+  <g font-family="Arial, sans-serif" font-size="12" fill="#222222" text-anchor="end">
+    <text x="52" y="354">0</text>
+    <text x="52" y="247.3">200</text>
+    <text x="52" y="140.7">400</text>
+    <text x="52" y="34">600</text>
+  </g>
+
+  <g stroke="#222222" stroke-width="2">
+    <line x1="60" y1="30" x2="60" y2="350"/>
+    <line x1="60" y1="350" x2="780" y2="350"/>
+  </g>
+
+  <polygon fill="#fccb9f" stroke="none"
+           points="60,350 60,320.7 271.9,293.5 390.6,84.9 448.4,71.1 599.8,320.7 715.4,184.7 780,235.3 780,350"/>
+
+  <polyline fill="none" stroke="#ff861c" stroke-width="3" stroke-linejoin="round"
+            points="60,320.7 271.9,293.5 390.6,84.9 448.4,71.1 599.8,320.7 715.4,184.7 780,235.3"/>
+
+  <g fill="#ff861c">
+    <circle cx="60" cy="320.7" r="4"/>
+    <circle cx="271.9" cy="293.5" r="4"/>
+    <circle cx="390.6" cy="84.9" r="4"/>
+    <circle cx="448.4" cy="71.1" r="4"/>
+    <circle cx="599.8" cy="320.7" r="4"/>
+    <circle cx="715.4" cy="184.7" r="4"/>
+    <circle cx="780" cy="235.3" r="4"/>
+  </g>
+
+  <g font-family="Arial, sans-serif" font-size="12" fill="#222222" text-anchor="middle">
+    <text x="72" y="310">55 m</text>
+    <text x="271.9" y="283">106 m</text>
+    <text x="383" y="78">497 m</text>
+    <text x="456" y="62">523 m</text>
+    <text x="599.8" y="310">55 m</text>
+    <text x="715.4" y="174">310 m</text>
+    <text x="765" y="225">215 m</text>
+  </g>
+
+  <g font-family="Arial, sans-serif" font-size="12" fill="#222222" text-anchor="middle">
+    <text x="60" y="366">P1</text>
+    <text x="271.9" y="366">P2</text>
+    <text x="390.6" y="366">P3</text>
+    <text x="448.4" y="366">P4</text>
+    <text x="599.8" y="366">P5</text>
+    <text x="715.4" y="366">P6</text>
+    <text x="780" y="366">P7</text>
+
+    <text x="60" y="380">0</text>
+    <text x="271.9" y="380">48,5</text>
+    <text x="390.6" y="380">75,6</text>
+    <text x="448.4" y="380">88,8</text>
+    <text x="599.8" y="380">123,4</text>
+    <text x="715.4" y="380">149,9</text>
+    <text x="780" y="380">164,6</text>
+
+    <text x="420" y="396" font-weight="bold">Distancia (km)</text>
+  </g>
+  <text x="14" y="190" font-family="Arial, sans-serif" font-size="12" font-weight="bold"
+        fill="#222222" text-anchor="middle" transform="rotate(-90 14 190)">Altitud (m)</text>
+</svg>

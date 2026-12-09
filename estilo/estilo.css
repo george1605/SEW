@@ -79,11 +79,19 @@ header nav a:hover {
 
 /* Especificidad: 1 */
 /* Buscador: ocupa el área "buscador", alineado a la derecha */
-search {
-    grid-area: buscador;
+div:has(search) {
+    display: flex;
+    flex-direction: row;
+    flex-wrap: nowrap;
+    align-items: center;
+    grid-area: herramientas;
     justify-self: end;
+    width: fit-content;
+}
+
+search {
     padding: 0.3em 0.6em;
-    margin: 0.5em 1em;
+    margin: 0.5em 0 0.5em 1em;
     border: 2px solid var(--color-principal);
 }
 
@@ -94,6 +102,12 @@ search label img {
 
 input[type="search"] {
     border: none;
+}
+
+div:has(search) > a {
+    padding: 0.3em 0.6em;
+    margin: 0.5em 1em;
+    white-space: nowrap;
 }
 
 mark {
@@ -190,6 +204,15 @@ header > button {
     display: none;
 }
 
+main > div {
+    height: 500px;
+}
+
+#map {
+    height: 500px;
+    width: 300px;
+}
+
 @media screen and (min-width: 769px) {
     header > button {
         display: none;
@@ -211,4 +234,15 @@ header > button {
         flex-direction: column;
         gap: 1em;
     }
+}
+
+section:has(h4) {
+    display: block;
+    flex: none;
+}
+
+#info-general, #clasificaciones {
+    display: block;
+    font-weight: normal;
+    text-decoration: none;
 }

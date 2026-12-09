@@ -15,7 +15,13 @@
     <link rel="stylesheet" type="text/css" href="estilo/estilo.css">
     <link rel="stylesheet" type="text/css" href="estilo/layout.css">
     <link rel="icon" type="image/png" href="multimedia/favicon.png">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css"
+	integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="anonymous">
+    <script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js"
+	integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin="anonymous"></script>
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js" integrity="sha256-/JqT3SQfawRcv/BIHPThkBvs0OEvtFFmqPF/lYI/Cxo=" crossorigin="anonymous"></script>
     <script src="js/menu.js" defer></script>
+    <script src="js/etapa.js" defer></script>
 </head>
 
 <body>
@@ -40,7 +46,7 @@
     </label>
     <input type="search" id="busqueda" aria-label="Buscar" placeholder="Buscar…">
 </search>
-<nav aria-label=”migas”>
+<nav aria-label="migas">
     <ol>
         <li><a href="index.html">Inicio</a></li>
         <li> Etapa </li>
@@ -48,6 +54,9 @@
 </nav>
 <main>
     <h2>Etapa</h2>
+    <label for="archivoXML">Archivo XML</label>
+    <input type="file" accept=".xml" id="archivoXML"/>
+    <div id="map"></div>
 </main>
 <footer>
     <p>Corduneanu Alin-George</p>

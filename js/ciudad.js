@@ -8,10 +8,10 @@ class Ciudad {
     }
 
     rellenarAtributos() {
-        this.poblacion = 21000; 
+        this.poblacion = 21000;
         this.coordenadas = {
-            latitud: 37.7000,   
-            longitud: -5.2833,
+            latitud: 37.7000,
+            longitud: -5.2834,
             altitud: 57
         };
     }
@@ -39,43 +39,53 @@ class Ciudad {
         seccion.appendChild(parrafo);
     }
 
-    getMeteorlogia() {
-        this.apikey = 'fbdb80b264168ad596d1f319e173b7a3';
-        this.tipo = "&mode=xml";
-        this.unidades = "&units=metric";
-        this.idioma = "&lang=es";
-        this.url = "https://api.openweathermap.org/data/2.5/weather?q=" + this.nombre + this.tipo + this.unidades + this.idioma + "&APPID=" + this.apikey;
+    getMeteorologia(seccion) {
+        seccion = seccion || document.querySelector("section");
+
+        const apikey = "fbdb80b264168ad596d1f319e173b7a3";
+        const url = "https://api.openweathermap.org/data/2.5/weather" +
+                    "?q=" + encodeURIComponent(this.nombre) +
+                    "&mode=xml&units=metric&lang=es&APPID=" + apikey;
 
         $.ajax({
             dataType: "xml",
-            url: this.url,
-            method: 'GET',
-            success: function (datos) {
-                var temperatura = $('temperature', datos).attr("value");
-                var temperaturaMin = $('temperature', datos).attr("min");
-                var temperaturaMax = $('temperature', datos).attr("max");
-                var temperaturaUnit = $('temperature', datos).attr("unit");
-                var humedad = $('humidity', datos).attr("value");
+            url: url,
+            method: "GET",
+            success: (datos) => {
+                const temperatura = $("temperature", datos);
+                const humedad = $("humidity", datos);
+                const totalNodos = $("*", datos).length; 
 
-                var stringDatos = "<ul><li>Número de elementos del XML: " + totalNodos + "</li>";
-                stringDatos += "<li>Temperatura: " + temperatura + " grados Celsius</li>";
-                stringDatos += "<li>Temperatura mínima: " + temperaturaMin + " grados Celsius</li>";
-                stringDatos += "<li>Temperatura máxima: " + temperaturaMax + " grados Celsius</li>";
-                stringDatos += "<li>Temperatura (unidades): " + temperaturaUnit + "</li>";
-                stringDatos += "<li>Humedad: " + humedad + "</li>"; 
+                let stringDatos = "<h4>Meteorología</h4>";
+                stringDatos += "<ul>";
+                stringDatos += "<li>Número de elementos del XML: " + totalNodos + "</li>";
+                stringDatos += "<li>Temperatura: " + temperatura.attr("value") + " grados Celsius</li>";
+                stringDatos += "<li>Temperatura mínima: " + temperatura.attr("min") + " grados Celsius</li>";
+                stringDatos += "<li>Temperatura máxima: " + temperatura.attr("max") + " grados Celsius</li>";
+                stringDatos += "<li>Temperatura (unidades): " + temperatura.attr("unit") + "</li>";
+                stringDatos += "<li>Humedad: " + humedad.attr("value") + " " + humedad.attr("unit") + "</li>";
+                stringDatos += "</ul>"; 
 
-                $("p").html(stringDatos).appendTo("#meteorologia");
+                seccion.insertAdjacentHTML("beforeend", stringDatos);
+            },
+
+            error: () => {
+                const aviso = document.createElement("p");
+                aviso.textContent = "No se han podido obtener los datos meteorológicos.";
+                seccion.appendChild(aviso);
             }
-        })
+        });
     }
 }
 
 document.addEventListener("DOMContentLoaded", () => {
+    $("h3").html(`El tiempo meteorológico hoy ${new Date().getDate()}-${new Date().getMonth() + 1}-${new Date().getFullYear()}`);
     const ciudad = new Ciudad("Palma del Río", "España", "palmeño");
     ciudad.rellenarAtributos();
 
     const main = document.querySelector("main");
     const section = document.createElement("section");
+    section.setAttribute("id", "inserted-section");
 
     const nombreHeader = document.createElement("h3");
     nombreHeader.textContent = ciudad.getCiudad();
@@ -84,11 +94,9 @@ document.addEventListener("DOMContentLoaded", () => {
     const paisParrafo = document.createElement("p");
     paisParrafo.textContent = "País: " + ciudad.getPais();
     section.appendChild(paisParrafo);
-    section.setAttribute("id", "inserted-section");
-
     section.insertAdjacentHTML("beforeend", ciudad.getInformacionSecundaria());
 
     ciudad.escribeCoordenadas(section);
-    ciudad.getMeteorlogia();
     main.appendChild(section);
+    ciudad.getMeteorologia(section);
 });
