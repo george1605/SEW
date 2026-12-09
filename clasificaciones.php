@@ -1,3 +1,11 @@
+<?php
+declare(strict_types=1);
+//Cargar controladorClasificaciones.php
+require_once 'php/controladorClasificaciones.php';
+$controlador = new ControladorClasificaciones();
+$contenidoMain = $controlador->obtenerContenidoMain();
+?>
+
 <!DOCTYPE HTML>
 
 <html lang="es">
@@ -29,7 +37,7 @@
         <a href="equipo.html" title="Detalles de los equipos">Equipo</a>
         <a href="etapa.html" title="Información sobre las etapas">Etapa</a>
         <a href="meteorologia.html" title="Condiciones meteorológicas">Meteorología</a>
-        <a href="clasificaciones.html" title="Clasificaciones generales" aria-current="page">Clasificaciones</a>
+        <a href="clasificaciones.php" title="Clasificaciones generales" aria-current="page">Clasificaciones</a>
         <a href="juegos.html" title="Juegos interactivos">Juegos</a>
         <a href="ayuda.html" title="Sección de ayuda">Ayuda</a>
     </nav>
@@ -48,6 +56,7 @@
 </nav>
 <main>
     <h2>Clasificaciones</h2>
+    <?= $contenidoMain ?>
 </main>
 <footer>
     <p>Corduneanu Alin-George</p>

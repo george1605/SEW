@@ -19,8 +19,9 @@ body {
     margin: 0;
     min-height: 100vh;
     display: grid;
-    grid-template-areas: 
+    grid-template-areas:
         "cabecera"
+        "herramientas"
         "migas"
         "contenido"
         "pie";
