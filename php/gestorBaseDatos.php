@@ -147,6 +147,25 @@ class GestorBaseDatos
         }
     }
 
+    private function ejecutarConsulta2Param(mysqli $conexion, string $script, int $parametro1, int $parametro2): array
+    {
+        $stmt = null;
+        try {
+            $stmt = $conexion->prepare($this->leerScriptSQL($script));
+            $stmt->bind_param("ii", $parametro1, $parametro2);
+            $stmt->execute();
+            $resultado = $stmt->get_result();
+            $filas = $resultado->fetch_all(MYSQLI_NUM);
+            $resultado->free();
+            return $filas;
+        } finally {
+            if ($stmt !== null) {
+                $stmt->close();
+            }
+        }
+    }
+
+
     /* Formatea segundos como HH:MM:SS; si ya es texto no numérico lo devuelve tal cual */
     private function segundosATiempo(mixed $valor): string
     {
@@ -598,7 +617,7 @@ class GestorBaseDatos
     /* La consulta devuelve: posicion, dorsal, ciclista, nacionalidad, equipo, tiempo */
     private function obtenerClasificacionEtapaIndividual(mysqli $conexion, int $etapa): array
     {
-        $filas = $this->ejecutarConsulta($conexion, "consultarClasificacionEtapaIndividual.sql", $etapa);
+        $filas = $this->ejecutarConsulta($conexion, "consultarClasificacionEtapa.sql", $etapa);
         return $this->filasACorredores($filas);
     }
 
@@ -606,7 +625,7 @@ class GestorBaseDatos
     /* La consulta devuelve: posicion, dorsal, ciclista, nacionalidad, equipo, tiempo (con bonificaciones y penalizaciones) */
     private function obtenerClasificacionGeneral(mysqli $conexion, int $hastaEtapa): array
     {
-        $filas = $this->ejecutarConsulta($conexion, "consultarClasificacionGeneral.sql", $hastaEtapa);
+        $filas = $this->ejecutarConsulta2Param($conexion, "consultarClasificacionGeneral.sql", $hastaEtapa, 1);
         return $this->filasACorredores($filas);
     }
 

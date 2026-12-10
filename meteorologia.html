@@ -3,18 +3,18 @@
 <html lang="es">
 <head>
     <!-- Datos que describen el documento -->
-    <meta charset="UTF-8">
+    <meta charset="UTF-8" />
     <title>LaVuelta2026: Meteo</title>
 
-    <meta name="author" content="Corduneanu Alin George">
-    <meta name="description" content="Documento meteorología del proyecto LaVuelta2026">
+    <meta name="author" content="Corduneanu Alin George" />
+    <meta name="description" content="Documento meteorología del proyecto LaVuelta2026" />
     
-    <meta name ="viewport" content ="width=device-width, initial-scale=1.0">
+    <meta name ="viewport" content ="width=device-width, initial-scale=1.0" />
 
     <!--Enlace a las hojas de estilo-->
-    <link rel="stylesheet" type="text/css" href="estilo/estilo.css">
-    <link rel="stylesheet" type="text/css" href="estilo/layout.css">
-    <link rel="icon" type="image/png" href="multimedia/favicon.png">
+    <link rel="stylesheet" type="text/css" href="estilo/estilo.css" />
+    <link rel="stylesheet" type="text/css" href="estilo/layout.css" />
+    <link rel="icon" type="image/png" href="multimedia/favicon.png" />
     <script src="https://code.jquery.com/jquery-3.7.1.min.js" integrity="sha256-/JqT3SQfawRcv/BIHPThkBvs0OEvtFFmqPF/lYI/Cxo=" crossorigin="anonymous"></script>
     <script src="js/ciudad.js" defer></script>
     <script src="js/menu.js" defer></script>
@@ -36,12 +36,16 @@
         <a href="ayuda.html" title="Sección de ayuda">Ayuda</a>
     </nav>
    </header>
-   <search aria-label="Buscador">
+   <!-- Herramientas -->
+   <div aria-label="herramientas">
+    <search aria-label="buscador">
         <label for="busqueda">
-            <img src="multimedia/buscador.png" alt="icono lupa" width="16" height="16">
+            <img src="multimedia/buscador.png" alt="icono lupa" width="16" height="16" />
         </label>
-        <input type="search" id="busqueda" aria-label="Buscar" placeholder="Buscar…">
+        <input type="search" id="busqueda" aria-label="Buscar" placeholder="Buscar…" />
     </search>
+    <a href="php/admin.php" title="Zona de administración"><img src="multimedia/admin.png" alt="icono admin" width="16" height="16" /> Admin</a>
+</div>
    <nav aria-label="migas">
     <ol>
         <li><a href="index.html">Inicio</a></li>

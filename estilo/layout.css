@@ -3,7 +3,7 @@
 /*          Estilos layout             */
 /***************************************/
 /*    DATOS ESTUDIANTE                 */
-----------------------------------------*/
+/*----------------------------------------*/
 /*  Nombre y Apellidos: Corduneanu Alin George */
 /*  Correo electrónico (uniovi):    uo324905@uniovi.es  */
 /*  Grupo de laboratorio:                  */
@@ -48,6 +48,13 @@ footer {
     grid-area: pie;
 }
 
+div:has(search) {
+    grid-area: herramientas;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0.5rem 1rem;
+}
 
 /* ===================================================== */
 /* EJERCICIO 7: Distribución cabecera y pie con Flexbox  */

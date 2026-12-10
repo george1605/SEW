@@ -113,7 +113,7 @@ class ControladorClasificaciones
         foreach ($lista as $fila) {
             $salida .= $this->rellenarEspaciosUtf8((string) $fila['posicion'], 5)
                      . $this->rellenarEspaciosUtf8($fila['codigo_uci'], 6)
-                     . $this->rellenarEspaciosUtf8($fila['equipo'], 35)
+                     . $this->rellenarEspaciosUtf8((string) $fila['equipo'], 35)
                      . $fila['tiempo'] . "\n";
         }
 

@@ -152,7 +152,8 @@ footer a, header a {
 }
 
 a[aria-current=page] {
-    color: var(--color-select);
+    color: var(--color-principal);
+    background-color: var(--color-blanco);
 }
 
 nav > ol {

@@ -42,12 +42,16 @@ $contenidoMain = $controlador->obtenerContenidoMain();
         <a href="ayuda.html" title="Sección de ayuda">Ayuda</a>
     </nav>
 </header>
-<search aria-label="Buscador">
-    <label for="busqueda">
-        <img src="multimedia/buscador.png" alt="icono lupa" width="16" height="16">
-    </label>
-    <input type="search" id="busqueda" aria-label="Buscar" placeholder="Buscar…">
-</search>
+ <!-- Herramientas -->
+ <div aria-label="herramientas">
+    <search aria-label="buscador">
+        <label for="busqueda">
+            <img src="multimedia/buscador.png" alt="icono lupa" width="16" height="16" />
+        </label>
+        <input type="search" id="busqueda" aria-label="Buscar" placeholder="Buscar…" />
+    </search>
+    <a href="php/admin.php" title="Zona de administración"><img src="multimedia/admin.png" alt="icono admin" width="16" height="16" /> Admin</a>
+</div>
 <nav aria-label="migas">
     <ol>
         <li><a href="index.html">Inicio</a></li>
